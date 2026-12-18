@@ -1,0 +1,12 @@
+SPEC.md
+reference/
+*.zip
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

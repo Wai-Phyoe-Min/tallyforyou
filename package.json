@@ -1,0 +1,14 @@
+{
+  "name": "tallyforyou",
+  "version": "1.0.0",
+  "description": "TallyForYou: client-side calculators and planners (freelance rate, study roadmap, SaaS break-even).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

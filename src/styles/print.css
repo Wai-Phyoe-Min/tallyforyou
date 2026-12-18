@@ -1,0 +1,125 @@
+/* ==========================================================================
+   print.css — Print / Save as PDF. Light palette, one column, controls hidden.
+   The token block repeats the light values from tokens.css so a dark theme
+   never prints as white-on-dark. Selector specificity beats both dark rules.
+   ========================================================================== */
+@media print {
+  html:root:root {
+    color-scheme: light;
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f0;
+  --border: #d8dfdc;
+  --border-strong: #c5cdca;
+  --fg: #0e1815;
+  --fg-muted: #46554f;
+  --fg-subtle: #62706b;
+  --accent: #0a6b5b;
+  --accent-hover: #085a4c;
+  --accent-fg: #ffffff;
+  --accent-soft: #e1f2ee;
+  --accent-border: #a9d8ce;
+  --focus: #0a6b5b;
+  --ring: rgba(10, 107, 91, 0.28);
+  --good: #1a7048;
+  --good-soft: #e2f3ea;
+  --warn: #9a5a06;
+  --warn-soft: #fbf0d9;
+  --crit: #b3261e;
+  --crit-soft: #fbe6e3;
+  --chart-1: #0a6b5b;
+  --chart-2: #d58a0b;
+  --chart-3: #3d7be0;
+  --chart-4: #a8305f;
+  --scrim: rgba(8, 14, 12, 0.55);
+  --track: #dce2df;
+  --thumb: #ffffff;
+  --shadow-1: 0 1px 0 rgba(14, 24, 21, 0.04), 0 1px 2px rgba(14, 24, 21, 0.06);
+  --shadow-2: 0 1px 2px rgba(14, 24, 21, 0.05), 0 4px 12px rgba(14, 24, 21, 0.05),
+    0 16px 32px -8px rgba(14, 24, 21, 0.1);
+  --shadow-thumb: 0 1px 2px rgba(14, 24, 21, 0.25), 0 2px 6px rgba(14, 24, 21, 0.12);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  body { background: #fff; color: #111; }
+
+  /* Keep backgrounds, SVG fills/strokes, swatches, chips and the brand mark on paper and in PDF. */
+  html,
+  body,
+  .brand__mark,
+  .brand__logo,
+  .swatch,
+  .legend__swatch,
+  .chip,
+  .banner,
+  .kpi-primary,
+  .legend__item,
+  .donut,
+  .donut *,
+  .chart-svg,
+  .chart-svg *,
+  .data-table,
+  .data-table * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .brand__mark { box-shadow: none; }
+
+  .app-header__controls,
+  .mode-bar,
+  .summary-bar,
+  .inputs,
+  .results__footer,
+  .app-footer,
+  [hidden],
+  .ad-slot,
+  .toast,
+  .dialog,
+  dialog { display: none !important; }
+
+  .workspace { display: block; }
+  .results { display: block; position: static; max-height: none; overflow: visible; box-shadow: none; border: 0; }
+  /* Block layout lets the results flow across pages instead of jumping to page 2. */
+  .results__body { display: block; overflow: visible; padding: 0; }
+  .results__body > * + * { margin-top: var(--space-4); }
+  .app, .main, .workspace { min-height: 0; }
+  .card, .kpi, .banner { break-inside: avoid; box-shadow: none; }
+  .donut__seg { transition: none; }
+  .chart-readout { display: none !important; }
+  .chart-hover { display: none !important; }
+  .info-section, .page-nav { display: none !important; }
+
+  /* Legend: one tidy row per item (swatch + label on the left, value on the right), never wrapped. */
+  .donut-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .donut { width: 11rem; height: 11rem; }
+  .legend,
+  .legend--stacked {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legend__item,
+  .legend--stacked .legend__item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    order: 0;
+    white-space: nowrap;
+    break-inside: avoid;
+  }
+  .legend__name { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); }
+  .legend__pct { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; }
+  .swatch, .legend__swatch { flex: none; }
+}

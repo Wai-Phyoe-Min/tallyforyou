@@ -1,0 +1,216 @@
+/* ==========================================================================
+   layout.css — page shell, header, two-column grid, sticky results, mobile
+   ========================================================================== */
+
+/* Paints the strip under a phone's status bar so sticky content never shows
+   through above the mobile summary bar. Zero height on desktop. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 40;
+}
+
+.app {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: var(--space-4) var(--space-12);
+}
+
+/* ---- Header -------------------------------------------------------------- */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.app-header__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---- Mode bar (tabs + one-line description) ------------------------------ */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.mode-blurb {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 56ch;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+/* ---- Mobile summary bar (hidden on desktop) ------------------------------ */
+.summary-bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* ---- Workspace: inputs (left) + results (right) -------------------------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.inputs {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.results__body {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Study mode helpers */
+.weekday-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Donut chart + legend */
+.donut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-10);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.app-footer__text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.app-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+/* ---- Reserved ad slot: zero space until it is switched on ----------------
+   To enable: remove the `hidden` attribute from [data-ad-slot]. The fixed
+   min-height reserves the space so a late-loading ad cannot shift content. */
+.ad-slot:not([hidden]) {
+  min-height: 90px;
+  margin-top: var(--space-8);
+  overflow: hidden;
+}
+
+/* ---- Desktop ------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .donut-layout {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-8);
+  }
+}
+
+@media (min-width: 960px) {
+  .summary-bar {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .results {
+    position: sticky;
+    top: var(--sticky-offset);
+    max-height: calc(100dvh - (var(--sticky-offset) * 2));
+  }
+
+  .results__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-1);
+    scrollbar-width: thin;
+  }
+
+  .results__footer {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .brand__tag {
+    display: none;
+  }
+}

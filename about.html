@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="What TallyForYou is, how its three calculators work, and the assumptions behind them.">
+  <title>About · TallyForYou</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="src/styles/fonts.css">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/print.css" media="print">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <a class="brand brand__link" href="index.html" aria-label="TallyForYou home">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="assets/logo.png" alt="" class="brand__logo">
+      </span>
+      <div>
+        <p class="brand__name">TallyForYou</p>
+        <p class="brand__tag">Calculators &amp; planners for independent work</p>
+      </div>
+    </a>
+    <nav class="page-nav" aria-label="Site"><a href="index.html">Calculators</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a></nav>
+  </header>
+
+  <main class="page-main">
+    <article class="prose">
+      <h1>About TallyForYou</h1>
+      <p class="prose__meta">Last updated 26 November 2026</p>
+      <p>TallyForYou is a small set of free calculators and planners for people who work for themselves: freelancers, self-taught learners and indie software makers. It runs entirely in your browser, needs no account and does not send what you type to a server.</p>
+
+      <h2>The three tools</h2>
+      <h3>Freelance Rate</h3>
+      <p>Start with the monthly take-home you want. The calculator adds tax (an effective rate on profit) and your monthly business expenses, then grosses the total up for marketplace or platform fees. Dividing by your billable hours per year gives an hourly rate, and a day rate based on your billable hours per day. Billable hours are working weeks (52 minus vacation, holidays and sick weeks) times hours per week times the share you can actually invoice.</p>
+      <h3>Study Roadmap</h3>
+      <p>Enter the total hours a course or certification needs, a revision buffer, your start date and the hours you can study on each weekday. The planner adds the buffer, then counts forward day by day. You get an estimated completion date, 25%, 50%, 75% and 100% milestones (with topic ranges if you set a topic count), and, if you add an exam date, whether you are on track and how many extra weekly hours would close a gap. Days off can be passed in a share link.</p>
+      <h3>SaaS Break-Even</h3>
+      <p>Visitors become paying customers through your conversion rate. Revenue is customers times price. Payment processing (a percentage plus a fixed fee per payment), per-customer costs and fixed monthly costs are subtracted to give monthly profit and margin. The break-even customer and visitor counts show where profit crosses zero. It is a monthly snapshot and does not model churn or growth.</p>
+
+      <h2>Worked examples and practical tips</h2>
+      <h3>Freelance Rate: why billable share matters</h3>
+      <p>Say you want $3,000 a month take-home, pay 20% tax, spend $300 a month on tools, lose 10% to a platform fee, take six weeks off and work 40-hour weeks. You must invoice about $54,000 a year. If 60% of your working hours are billable (1,104 hours), that is about $48.91 an hour. At an 80% billable share (1,472 hours) it falls to about $36.68 an hour, and at 40% (736 hours) it rises to about $73.37. Raising the tax rate to 30% lifts the 60% case to about $55.38.</p>
+      <p><strong>Tip:</strong> admin, sales, learning and unpaid revisions are real work you do not invoice. Use a billable share you have actually achieved, not the one you hope for, and check your real effective tax rate.</p>
+      <h3>Study Roadmap: why a revision buffer protects a deadline</h3>
+      <p>With 120 hours of study and 2 hours available on each weekday starting 1 December 2026, you finish on 22 February 2027 with no buffer. A 10% buffer (132 hours) moves the finish to 2 March, and a 25% buffer (150 hours) to 15 March. Setting an exam date shows whether you are on track and how many extra hours per week would close any gap.</p>
+      <p><strong>Tip:</strong> aim to finish well before the exam. Missed days, harder topics and final revision all eat into the plan, so a schedule that only works with zero slack is already at risk. Set days you cannot study to 0 hours.</p>
+      <h3>SaaS Break-Even: why fixed payment fees hit low prices hardest</h3>
+      <p>At $19 a month, 5,000 visitors, 2% conversion, $70 of fixed costs, $0.50 of cost per customer and 2.9% + $0.30 card fees, payment fees take about 4.5% of each sale and monthly profit is about $1,694.90. At a $5 price the same fees take about 8.9% and profit is about $335.50. At $2 they take about 17.9%, profit is about $44.20 and you need 62 customers to break even.</p>
+      <p><strong>Tip:</strong> small prices make the fixed fee per payment a large share of revenue. A modest price rise, annual billing or fewer, larger payments often improves margin more than chasing extra visitors.</p>
+
+      <h2>Key assumptions</h2>
+      <ul>
+        <li><strong>Currency is for display only.</strong> The selector changes the symbol, number format and slider ranges. It never converts your amounts and uses no live exchange rates.</li>
+        <li><strong>Tax and fees.</strong> Platform fees and business expenses are treated as deductible, and the tax rate is applied to profit. Your real situation may differ.</li>
+        <li><strong>Everything is an estimate.</strong> Results follow directly from the numbers you enter.</li>
+        <li><strong>Privacy.</strong> Inputs, currency and theme are stored in your browser only. Share links put your inputs in the web address.</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      <dl>
+        <dt>Why is the hourly rate higher than I expected?</dt>
+        <dd>Rates must cover tax, expenses, platform fees and the unpaid time you spend on admin, sales and time off. A lower billable share or more weeks off raises the rate.</dd>
+        <dt>Why do the sliders have large ranges in some currencies?</dt>
+        <dd>Slider ranges are scaled for currencies with large nominal amounts (for example JPY, KRW and MMK) so they stay easy to use. You can still type any value up to the maximum.</dd>
+        <dt>Can I share or save my results?</dt>
+        <dd>Yes. Use Copy link, Copy summary, Download CSV or Print / PDF on the calculator page. Print / PDF opens your browser's print dialog, where you can choose Save as PDF.</dd>
+        <dt>Is this advice?</dt>
+        <dd>No. See the <a href="terms.html">Terms</a>.</dd>
+      </dl>
+    </article>
+    <p><a class="btn btn--primary" href="index.html">Back to the calculators</a></p>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer__text">
+      <p>© 2026 TallyForYou</p>
+      <p>Estimates only — not financial, tax, or legal advice.</p>
+    </div>
+    <div class="app-footer__links"><a class="link-btn" href="index.html">Calculators</a><a class="link-btn" href="about.html">About</a><a class="link-btn" href="contact.html">Contact</a><a class="link-btn" href="terms.html">Terms</a></div>
+  </footer>
+</div>
+<script type="module" src="src/page.js"></script>
+</body>
+</html>

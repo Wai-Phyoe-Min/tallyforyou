@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Free freelance rate calculator, study roadmap planner and SaaS break-even simulator. Runs entirely in your browser.">
+  <title>TallyForYou</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="src/styles/fonts.css">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/print.css" media="print">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="assets/logo.png" alt="" class="brand__logo">
+      </span>
+      <div>
+        <h1 class="brand__name">TallyForYou</h1>
+        <p class="brand__tag">Calculators &amp; planners for independent work</p>
+      </div>
+    </div>
+
+    <div class="app-header__controls">
+      <div class="select">
+        <label class="sr-only" for="currency">Currency</label>
+        <select id="currency">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="JPY">JPY JP¥</option>
+          <option value="CNY">CNY CN¥</option>
+          <option value="THB">THB ฿</option>
+          <option value="MMK">MMK K</option>
+          <option value="KRW">KRW ₩</option>
+          <option value="MYR">MYR RM</option>
+        </select>
+        <svg class="select__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 5.5 3.5 3.5 3.5-3.5"/></svg>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Theme">
+        <button type="button" class="segmented__btn" data-theme-btn="light" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span class="hide-sm">Light</span>
+        </button>
+        <button type="button" class="segmented__btn" data-theme-btn="dark" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+          <span class="hide-sm">Dark</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn--sm" id="reset">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg>
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button type="button" class="tab" role="tab" id="tab-freelance" data-mode="freelance" aria-selected="true" aria-controls="panel" tabindex="0">
+        <svg class="tab__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v7M10 6.2c-.4-.6-1.2-1-2-1-1.1 0-2 .6-2 1.5s.9 1.3 2 1.5 2 .6 2 1.5-.9 1.5-2 1.5c-.9 0-1.7-.4-2.1-1"/></svg>
+        <span>Freelance Rate</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-study" data-mode="study" aria-selected="false" aria-controls="panel" tabindex="-1">
+        <svg class="tab__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>
+        <span>Study Roadmap</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-saas" data-mode="saas" aria-selected="false" aria-controls="panel" tabindex="-1">
+        <svg class="tab__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 4-4 3 3 5-6"/><path d="M10 5h4v4"/></svg>
+        <span>SaaS Break-Even</span>
+      </button>
+    </div>
+    <p class="mode-blurb" id="mode-blurb"></p>
+  </div>
+
+  <div class="summary-bar" id="summary-bar">
+    <div>
+      <p class="summary-bar__label" id="sb-label"></p>
+      <p class="summary-bar__value"><span id="sb-value"></span> <span class="summary-bar__unit" id="sb-unit"></span></p>
+    </div>
+    <button type="button" class="btn btn--sm btn--primary" id="sb-jump">Details</button>
+  </div>
+
+  <main class="workspace" id="panel" role="tabpanel" aria-labelledby="tab-freelance">
+    <div class="inputs" id="inputs"></div>
+
+    <section class="results" id="results" aria-label="Results">
+      <div class="results__body">
+        <div class="kpi-primary">
+          <p class="kpi-primary__eyebrow" id="kp-eyebrow"></p>
+          <p class="kpi-primary__row">
+            <span class="kpi-primary__value" id="kp-value" aria-live="polite"></span>
+            <span class="kpi-primary__unit" id="kp-unit"></span>
+          </p>
+          <div class="kpi-primary__meta" id="kp-chips"></div>
+        </div>
+
+        <div class="banner" id="banner" role="status" hidden></div>
+
+        <div class="kpi-grid" id="kpis"></div>
+
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title" id="chart-title"></h2>
+            <ul class="legend" id="chart-legend"></ul>
+          </div>
+          <div class="card__body">
+            <p class="chart-note-text" id="chart-note" hidden></p>
+            <div class="chart-host" id="chart-body"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title" id="table-title"></h2>
+          </div>
+          <div class="card__body card__body--flush">
+            <div class="table-scroll">
+              <table class="data-table" id="table"></table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="results__footer">
+        <div class="actions">
+          <button type="button" class="btn" data-action="link">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 9.2a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.6.6M9.2 6.8a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.6-.6"/></svg>
+            Copy link
+          </button>
+          <button type="button" class="btn" data-action="summary">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>
+            Copy summary
+          </button>
+          <button type="button" class="btn" data-action="csv">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 13h11"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn" data-action="print" title="Opens your browser's print dialog. Choose Save as PDF there.">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2M4.5 9.5h7v4h-7z"/></svg>
+            Print / PDF
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ad slot -->
+  <div class="ad-slot" data-ad-slot="bottom-banner" hidden></div>
+
+  <section class="info-section" aria-label="How TallyForYou works">
+    <h2>How it works</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Freelance Rate</h3>
+        <p>Starts from the monthly take-home you want, adds tax and business expenses, then grosses up for platform fees. It divides by your billable hours (working weeks &times; hours per week &times; billable share) to give the hourly and day rate to quote.</p>
+        <p class="info-example"><strong>Example.</strong> Take-home of $3,000 a month, 20% tax, $300 of expenses, a 10% platform fee, 6 weeks off and 40-hour weeks. At a 60% billable share you need to invoice $54,000 a year over 1,104 hours, so about $48.91 an hour. At 80% billable the same income needs only $36.68 an hour; at 40% it needs $73.37.</p>
+        <p class="info-example"><strong>Tip.</strong> Time spent on admin, sales and learning is unpaid, so quoting your &ldquo;working&rdquo; hourly wage undercharges you. Raising the tax rate to 30% lifts the rate to about $55.38, so check your real effective rate.</p>
+      </div>
+      <div class="info-card">
+        <h3>Study Roadmap</h3>
+        <p>Adds a revision buffer to your total study hours, then walks forward day by day using the hours you can study on each weekday. The result is a finish date, 25/50/75/100% milestones and, if you set an exam date, an on-track check.</p>
+        <p class="info-example"><strong>Example.</strong> 120 hours of study at 2 hours on weekdays, starting 1 December 2026. With no buffer you finish on 22 February 2027. A 10% buffer moves that to 2 March, and a 25% buffer (150 hours) to 15 March.</p>
+        <p class="info-example"><strong>Tip.</strong> Plan to finish well before the exam. A revision buffer absorbs missed days, harder topics and last-pass review, so a deadline that only works with zero buffer is already at risk.</p>
+      </div>
+      <div class="info-card">
+        <h3>SaaS Break-Even</h3>
+        <p>Turns visitors into paying customers with your conversion rate, subtracts payment fees, per-customer costs and fixed costs, and shows monthly profit plus the number of customers needed to break even.</p>
+        <p class="info-example"><strong>Example.</strong> At $19 a month with 5,000 visitors, 2% conversion and 2.9% + $0.30 card fees, fees take 4.5% of each sale and profit is about $1,694.90 a month. At $5 the same fees take 8.9% and profit falls to $335.50; at $2 fees take 17.9% and profit is $44.20, with 62 customers needed to break even.</p>
+        <p class="info-example"><strong>Tip.</strong> The fixed fee per payment matters most on low prices. Raising the price a little, or billing yearly, often helps margins more than finding extra visitors.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Does TallyForYou convert currencies?</summary>
+        <p>No. The currency selector changes the symbol, number formatting and slider ranges only. It never converts the amounts you type, and it uses no exchange rates. For currencies with large numbers (JPY, KRW, MMK and others) the sliders are scaled so they stay usable.</p>
+      </details>
+      <details>
+        <summary>Where is my data stored?</summary>
+        <p>Only in your browser. Inputs, currency and theme are kept in <code>localStorage</code> on your device. Nothing you enter is sent to a server. Share links contain your inputs in the web address, so only send them to people you trust.</p>
+      </details>
+      <details>
+        <summary>How are tax and platform fees treated?</summary>
+        <p>The Freelance calculator assumes platform fees and business expenses are deductible and applies your effective tax rate to the remaining profit. Real tax rules vary by country and situation, so treat the rate as a rough planning figure.</p>
+      </details>
+      <details>
+        <summary>Are the results advice?</summary>
+        <p>No. They are estimates based on the assumptions shown, not financial, tax, legal or career advice. See the <a href="terms.html">Terms</a> and <a href="about.html">About</a> pages for more detail.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="app-footer__text">
+      <p>© 2026 TallyForYou</p>
+      <p>Estimates only — not financial, tax, or legal advice.</p>
+    </div>
+    <div class="app-footer__links">
+      <a class="link-btn" href="about.html">About</a>
+      <a class="link-btn" href="contact.html">Contact</a>
+      <a class="link-btn" href="terms.html">Terms</a>
+      <button type="button" class="link-btn" id="open-privacy" aria-haspopup="dialog">Privacy &amp; Data</button>
+      <button type="button" class="link-btn" id="reset-all">Reset all modes</button>
+    </div>
+  </footer>
+</div>
+
+<dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="dialog__inner">
+    <div class="dialog__head">
+      <h2 class="dialog__title" id="privacy-title">Privacy &amp; Data</h2>
+      <button type="button" class="icon-btn" id="close-privacy" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+    <ul class="dialog__list">
+      <li><strong>Your numbers stay on this device.</strong> Inputs, currency and theme are saved in your browser (<code>localStorage</code>) and nowhere else.</li>
+      <li><strong>Share links contain your inputs.</strong> Anyone you send a link to can see the values in it.</li>
+      <li><strong>No accounts, and your inputs stay private.</strong> TallyForYou has no accounts and never sends what you enter in the calculators to a server. Third-party advertising partners, such as Google AdSense when ads are active, may use cookies or device identifiers to serve and measure ads. See the <a href="terms.html">Terms</a> for how to manage or opt out.</li>
+      <li><strong>You stay in control.</strong> “Reset all modes” clears saved values. You can also clear this site's data in your browser settings.</li>
+    </ul>
+    <p class="dialog__note">Results are estimates based on the assumptions shown. They are not financial, tax, or legal advice.</p>
+    <div class="dialog__foot">
+      <button type="button" class="btn btn--primary" id="close-privacy-2">Got it</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

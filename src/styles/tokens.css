@@ -1,0 +1,183 @@
+/* ==========================================================================
+   tokens.css — TallyForYou design tokens
+   Only custom properties live here. Every other stylesheet reads from them.
+
+   Fonts are self-hosted: see fonts.css and vendor/fonts/ (strict CSP, no
+   third-party hosts).
+   ========================================================================== */
+
+:root {
+  /* ---- Typefaces ------------------------------------------------------ */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", Padauk, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Thai", "Thonburi", sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", Padauk, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Thai", "Thonburi", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Myanmar", "Myanmar Text", Padauk, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Thai", "Thonburi", monospace;
+
+  /* ---- Type scale ----------------------------------------------------- */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-kpi-sm: 1.3125rem;
+  --text-kpi: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+
+  /* ---- Spacing (4px rhythm) ------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ---- Shape ---------------------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Layout --------------------------------------------------------- */
+  --content-max: 1240px;
+  --sticky-offset: 16px;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---- Colour: light (default) ---------------------------------------- */
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f0;
+  --border: #d8dfdc;
+  --border-strong: #c5cdca;
+
+  --fg: #0e1815;
+  --fg-muted: #46554f;
+  --fg-subtle: #62706b;
+
+  --accent: #0a6b5b;
+  --accent-hover: #085a4c;
+  --accent-fg: #ffffff;
+  --accent-soft: #e1f2ee;
+  --accent-border: #a9d8ce;
+  --focus: #0a6b5b;
+  --ring: rgba(10, 107, 91, 0.28);
+
+  --good: #1a7048;
+  --good-soft: #e2f3ea;
+  --warn: #9a5a06;
+  --warn-soft: #fbf0d9;
+  --crit: #b3261e;
+  --crit-soft: #fbe6e3;
+
+  --chart-1: #0a6b5b;
+  --chart-2: #d58a0b;
+  --chart-3: #3d7be0;
+  --chart-4: #a8305f;
+
+  --scrim: rgba(8, 14, 12, 0.55);
+
+  --track: #dce2df;
+  --thumb: #ffffff;
+
+  --shadow-1: 0 1px 0 rgba(14, 24, 21, 0.04), 0 1px 2px rgba(14, 24, 21, 0.06);
+  --shadow-2: 0 1px 2px rgba(14, 24, 21, 0.05), 0 4px 12px rgba(14, 24, 21, 0.05),
+    0 16px 32px -8px rgba(14, 24, 21, 0.1);
+  --shadow-thumb: 0 1px 2px rgba(14, 24, 21, 0.25), 0 2px 6px rgba(14, 24, 21, 0.12);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ---- Colour: dark, follows the OS unless the user picked Light ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0b1110;
+    --surface: #111a18;
+    --surface-sunken: #0d1513;
+    --border: #223230;
+    --border-strong: #324745;
+
+    --fg: #e6efec;
+    --fg-muted: #a6b6b0;
+    --fg-subtle: #8c9c96;
+
+    --accent: #3fd4b4;
+    --accent-hover: #62e0c5;
+    --accent-fg: #04211b;
+    --accent-soft: #10302a;
+    --accent-border: #1e5a4d;
+    --focus: #3fd4b4;
+    --ring: rgba(63, 212, 180, 0.35);
+
+    --good: #4cd08a;
+    --good-soft: #112b20;
+    --warn: #edb04a;
+    --warn-soft: #2f2410;
+    --crit: #f2877c;
+    --crit-soft: #341816;
+
+    --chart-1: #3fd4b4;
+    --chart-2: #edb04a;
+    --chart-3: #7fb0ff;
+    --chart-4: #f27aa8;
+
+    --track: #263836;
+    --thumb: #e6efec;
+
+    --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* ---- Colour: dark, chosen with the theme toggle ------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1110;
+  --surface: #111a18;
+  --surface-sunken: #0d1513;
+  --border: #223230;
+  --border-strong: #324745;
+
+  --fg: #e6efec;
+  --fg-muted: #a6b6b0;
+  --fg-subtle: #8c9c96;
+
+  --accent: #3fd4b4;
+  --accent-hover: #62e0c5;
+  --accent-fg: #04211b;
+  --accent-soft: #10302a;
+  --accent-border: #1e5a4d;
+  --focus: #3fd4b4;
+  --ring: rgba(63, 212, 180, 0.35);
+
+  --good: #4cd08a;
+  --good-soft: #112b20;
+  --warn: #edb04a;
+  --warn-soft: #2f2410;
+  --crit: #f2877c;
+  --crit-soft: #341816;
+
+  --chart-1: #3fd4b4;
+  --chart-2: #edb04a;
+  --chart-3: #7fb0ff;
+  --chart-4: #f27aa8;
+
+  --track: #263836;
+  --thumb: #e6efec;
+
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
